@@ -1,10 +1,10 @@
 /* Saldo em Dia: guarda os arquivos do app para abrir mesmo sem internet.
    Sempre tenta a versão nova primeiro (rede) e usa a cópia guardada se estiver offline.
    Os dados do usuário NÃO passam por aqui: ficam no armazenamento do navegador. */
-const CACHE = "saldo-em-dia-v2";
+const CACHE = "saldo-em-dia-v3";
 const ARQUIVOS = [
   "./", "index.html", "manifest.webmanifest",
-  "assets/simbolo-gc.png", "assets/icon-192.png", "assets/icon-512.png"
+  "simbolo-gc.png", "icon-192.png", "icon-512.png"
 ];
 // fontes gratuitas do Google Fonts também ficam guardadas, para o app abrir com a fonte certa sem internet
 const FONTES = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"];

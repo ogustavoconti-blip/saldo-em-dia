@@ -7,8 +7,8 @@
 <meta name="description" content="Controle financeiro pessoal: saldo dia a dia, horizonte de meses, cartões, caixinhas, empréstimos e simulações. Os dados ficam só neste computador.">
 <meta name="theme-color" content="#1c3f3c">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="assets/icon-192.png">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -230,7 +230,7 @@ svg text{fill:var(--muted);font-family:var(--f-body);font-size:11px}
 <body>
 <div class="app">
   <aside class="side">
-    <div class="brand"><img src="assets/simbolo-gc.png" alt="" width="44" height="29"><div><span>Saldo em Dia</span><small>versão de teste</small></div></div>
+    <div class="brand"><img src="simbolo-gc.png" alt="" width="44" height="29"><div><span>Saldo em Dia</span></div></div>
     <button class="addbtn" data-add>+ adicionar</button>
     <nav class="nav" id="nav"></nav>
     <div class="temas" role="group" aria-label="Tema da tela"><span>tema</span><button data-tema="auto">auto</button><button data-tema="claro">claro</button><button data-tema="escuro">escuro</button></div>
@@ -393,7 +393,7 @@ function togglePagoRaw(o,v){
 function navHtml(){return VIEWS.map(([k,n])=>`<a href="#${k}" class="${st.view===k?"on":""}"><b></b>${n}</a>`).join("")}
 function render(){
   document.getElementById("nav").innerHTML=navHtml();
-  document.getElementById("mobnav").innerHTML='<img src="assets/simbolo-gc.png" alt="Saldo em Dia" width="40" height="26">'+VIEWS.map(([k,n])=>`<a href="#${k}" class="${st.view===k?"on":""}">${n}</a>`).join("")+`<button class="btn pri sm" data-add>+ adicionar</button><button class="mobtema" data-tema="ciclo" aria-label="Trocar tema">tema: ${{auto:"auto",claro:"claro",escuro:"escuro"}[tema]}</button>`;
+  document.getElementById("mobnav").innerHTML='<img src="simbolo-gc.png" alt="Saldo em Dia" width="40" height="26">'+VIEWS.map(([k,n])=>`<a href="#${k}" class="${st.view===k?"on":""}">${n}</a>`).join("")+`<button class="btn pri sm" data-add>+ adicionar</button><button class="mobtema" data-tema="ciclo" aria-label="Trocar tema">tema: ${{auto:"auto",claro:"claro",escuro:"escuro"}[tema]}</button>`;
   document.querySelectorAll(".temas [data-tema]").forEach(b=>b.classList.toggle("on",b.dataset.tema===tema));
   const m=document.getElementById("main");
   if(!st.ready){m.innerHTML=`<div class="empty">${db===false?"Este navegador está bloqueando o armazenamento local. Abra o app no Chrome ou no Edge, fora da janela anônima.":"Carregando seus dados…"}</div>`;return}
